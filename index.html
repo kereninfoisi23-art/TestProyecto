@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interfaz Médica — Reporte de Problema</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <header>
+        <div class="logo" aria-hidden="true">
+          🏥
+        </div>
+        <div>
+          <h1>Reporte de Problema Médico</h1>
+          <p class="sub">Escribe el problema, añade imágenes de apoyo y envíalo para análisis con IA.</p>
+        </div>
+      </header>
+
+      <form id="medicalForm" novalidate>
+        <div class="grid">
+          <div>
+            <label for="titulo">Título del problema <span class="help">(requerido)</span></label>
+            <input id="titulo" name="titulo" type="text" required maxlength="120" placeholder="Ej: Dolor de cabeza persistente" />
+            <div class="counter" id="tituloCount">0 / 120</div>
+            <div class="error" id="tituloErr"></div>
+          </div>
+          <div>
+            <label for="paciente">Nombre del paciente <span class="help">(opcional)</span></label>
+            <input id="paciente" name="paciente" type="text" maxlength="80" placeholder="Nombre completo" />
+          </div>
+        </div>
+
+        <div class="grid" style="margin-top:12px">
+          <div class="row">
+            <div>
+              <label for="edad">Edad</label>
+              <input id="edad" name="edad" type="number" min="0" max="120" placeholder="Años" />
+            </div>
+            <div>
+              <label for="sexo">Sexo</label>
+              <select id="sexo" name="sexo">
+                <option value="" selected>— Seleccionar —</option>
+                <option value="F">Femenino</option>
+                <option value="M">Masculino</option>
+                <option value="I">Intersexual</option>
+                <option value="N">No especifica</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="contacto">Email de contacto <span class="help">(opcional)</span></label>
+            <input id="contacto" name="contacto" type="email" placeholder="correo@ejemplo.com" />
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <label>Nivel de gravedad percibida <span class="help">(requerido)</span></label>
+          <div class="severity-selector">
+            <div class="severity-option severity-low" data-severity="baja">
+              <div>🟢 Leve</div>
+              <small>Molestia menor</small>
+            </div>
+            <div class="severity-option severity-medium" data-severity="media">
+              <div>🟡 Moderada</div>
+              <small>Requiere atención</small>
+            </div>
+            <div class="severity-option severity-high" data-severity="alta">
+              <div>🔴 Urgente</div>
+              <small>Necesita atención inmediata</small>
+            </div>
+          </div>
+          <div class="error" id="severityErr"></div>
+        </div>
+
+        <div style="margin-top:12px">
+          <label>Síntomas relacionados <span class="help">(selecciona los que apliquen)</span></label>
+          <div class="symptoms-grid">
+            <div class="symptom-tag" data-symptom="dolor">Dolor</div>
+            <div class="symptom-tag" data-symptom="fiebre">Fiebre</div>
+            <div class="symptom-tag" data-symptom="nauseas">Náuseas</div>
+            <div class="symptom-tag" data-symptom="fatiga">Fatiga</div>
+            <div class="symptom-tag" data-symptom="mareos">Mareos</div>
+            <div class="symptom-tag" data-symptom="tos">Tos</div>
+            <div class="symptom-tag" data-symptom="dificultad_respirar">Dificultad para respirar</div>
+            <div class="symptom-tag" data-symptom="perdida_apetito">Pérdida de apetito</div>
+            <div class="symptom-tag" data-symptom="insomnio">Insomnio</div>
+            <div class="symptom-tag" data-symptom="cambios_piel">Cambios en la piel</div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <label for="descripcion">Descripción detallada <span class="help">(requerido)</span></label>
+          <textarea id="descripcion" name="descripcion" required maxlength="1500" placeholder="Describe el problema, cuándo comenzó, factores que lo mejoran o empeoran, etc."></textarea>
+          <div class="counter" id="descCount">0 / 1500</div>
+          <div class="error" id="descErr"></div>
+        </div>
+
+        <div style="margin-top:12px">
+          <label>Adjuntar imágenes <span class="help">(máximo 12 imágenes, 15MB cada una)</span></label>
+          <div class="image-upload-container">
+            <div id="dropzone" class="dropzone" tabindex="0">
+              <input id="imagenes" name="imagenes" type="file" accept="image/*" multiple />
+              <div class="dz-title">📷 Arrastra y suelta aquí</div>
+              <div class="dz-sub">o haz clic para seleccionar imágenes (JPEG, PNG, WebP, HEIC)</div>
+            </div>
+            <div class="camera-controls">
+              <button type="button" id="cameraBtn" class="btn camera-btn">
+                📸 Usar Cámara
+              </button>
+            </div>
+          </div>
+          <div class="preview" id="preview"></div>
+          <div class="error" id="imgErr"></div>
+          <div class="warning" id="imgWarning"></div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn ghost" id="resetBtn">🔄 Limpiar formulario</button>
+          <button type="submit" class="btn primary" id="submitBtn">
+            <span class="btn-text">🚀 Enviar reporte</span>
+            <span class="loading" style="display:none"></span>
+          </button>
+        </div>
+        
+        <div class="progress-bar" id="progressBar" style="display:none">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        
+        <div id="formMsg" class="success" style="display:none"></div>
+      </form>
+
+      <!-- Chat con IA cuando se cargan imágenes -->
+      <div id="aiChat" class="ai-chat" style="display:none">
+        <div class="chat-header">
+          <h3>🤖 Asistente Médico Virtual</h3>
+          <p>Analicemos las imágenes que has subido. Puedes hacerme preguntas sobre lo que observas.</p>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input-container">
+          <div class="chat-input-wrapper">
+            <textarea id="chatInput" placeholder="Pregúntame algo sobre las imágenes o describe lo que sientes..." rows="2"></textarea>
+            <button type="button" id="sendChatBtn" class="chat-send-btn">
+              <span class="send-icon">➤</span>
+              <span class="send-loading" style="display:none">⋯</span>
+            </button>
+          </div>
+          <div class="chat-suggestions" id="chatSuggestions"></div>
+        </div>
+      </div>
+
+      <div id="aiAnalysis" class="ai-analysis">
+        <h3>🤖 Análisis preliminar con IA</h3>
+        <div class="content" id="aiContent"></div>
+      </div>
+
+      <footer>
+        <p>⚠️ <strong>Importante:</strong> Esta es solo una interfaz de muestra. No sustituye la atención médica profesional. En caso de emergencia, contacta servicios médicos de inmediato.</p>
+        <p style="margin-top:8px">Desarrollado con tecnología de análisis asistido por DeepSeek AI • <a href="#privacy">Política de privacidad</a></p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal de Cámara -->
+  <div id="cameraModal" class="camera-modal" style="display:none">
+    <div class="camera-modal-content">
+      <div class="camera-header">
+        <h3>📸 Capturar Foto Médica</h3>
+        <button type="button" id="closeCameraBtn" class="close-camera-btn">✕</button>
+      </div>
+      <div class="camera-viewport">
+        <video id="cameraVideo" autoplay playsinline></video>
+        <div class="camera-overlay">
+          <div class="camera-guides"></div>
+        </div>
+      </div>
+      <div class="camera-controls-bottom">
+        <button type="button" id="switchCameraBtn" class="btn camera-control-btn">
+          🔄 Cambiar Cámara
+        </button>
+        <button type="button" id="captureBtn" class="btn camera-capture-btn">
+          📷 Capturar Foto
+        </button>
+      </div>
+      <div class="camera-tips">
+        <p>💡 <strong>Tips:</strong> Asegúrate de tener buena iluminación y que la imagen esté enfocada</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

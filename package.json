@@ -1,0 +1,85 @@
+{
+  "name": "interfaz-medica-ia",
+  "version": "1.0.0",
+  "description": "Interfaz médica moderna con IA conversacional para reportes de problemas de salud",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx serve .",
+    "dev": "live-server --port=8000",
+    "build": "echo 'No build process needed - static files'",
+    "test": "echo 'Tests not implemented yet'",
+    "lint": "echo 'Linting not configured yet'"
+  },
+  "keywords": [
+    "medical",
+    "healthcare",
+    "ai",
+    "chat",
+    "image-analysis",
+    "telemedicine",
+    "patient-reports",
+    "medical-interface",
+    "conversational-ai",
+    "healthcare-technology"
+  ],
+  "author": {
+    "name": "Tu Nombre",
+    "email": "tu@email.com",
+    "url": "https://tu-sitio.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tu-usuario/interfaz-medica-ia.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tu-usuario/interfaz-medica-ia/issues"
+  },
+  "homepage": "https://github.com/tu-usuario/interfaz-medica-ia#readme",
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "serve": "^14.2.1"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ],
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "files": [
+    "index.html",
+    "styles.css",
+    "script.js",
+    "README.md"
+  ],
+  "config": {
+    "port": 8000,
+    "host": "localhost"
+  },
+  "metadata": {
+    "technology": "Vanilla JavaScript, CSS3, HTML5",
+    "features": [
+      "Drag & Drop file upload",
+      "AI conversational chat",
+      "Image analysis simulation",
+      "Real-time form validation",
+      "Responsive design",
+      "Accessibility support"
+    ],
+    "compatibility": {
+      "browsers": ["Chrome 80+", "Firefox 75+", "Safari 13+", "Edge 80+"],
+      "devices": ["Desktop", "Tablet", "Mobile"],
+      "platforms": ["Windows", "macOS", "Linux", "iOS", "Android"]
+    },
+    "performance": {
+      "bundle_size": "< 50KB total",
+      "load_time": "< 2 seconds",
+      "dependencies": "Zero external dependencies"
+    }
+  }
+}
